@@ -1,0 +1,72 @@
+<div class="contenedor">
+    <h1>Sistema Prestamos</h1>
+
+    <section class="seccion">
+        <h2>Registrar Prestamo</h2>
+        <label>Nombre del aprendiz: </label>
+        <input type="text" [(ngModel)]="nombreAprendiz" placeholder="Ingrese su nombre"><br>
+
+        <label>Seleccionar implemento: </label>
+        <select [(ngModel)]="implementoSeleccionado">
+            <option value="">Seleccione un implemento</option>
+            @for (item of implementos; track item.id) {
+                <option [value]="item.nombre"> {{ item.nombre }} </option>
+            }
+        </select><br>
+
+        <label>Cantidad solicitada: </label>
+        <input type="number" [(ngModel)]="cantidadSolicitada" min="1" max="2">
+        @if (mensajeError !== '') {
+            <p class="error">{{ mensajeError }}</p>
+        }
+        @if (mensajeExito !== '') {
+            <p class="exito">{{ mensajeExito }}</p>
+        }
+        <br>
+        <button (click)="registrarPrestamo()">Registrar prestamo</button>
+    </section>
+
+    <section class="seccion">
+        <h2>Catalogo de implementos</h2>
+        <div class="catalogo">
+            @for (item of implementos; track item.id) {
+                <div class="tarjeta">
+                    <h3>{{ item.nombre }}</h3>
+                    <p>Categoria: {{ item.categoria }}</p>
+                    <p>Unidades disponibles: {{ item.disponibles }}</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Listado de prestamos</h2>
+        @if (prestamos.length > 0) {
+            @for (prestamo of prestamos; track prestamo.id) {
+                <div class="prestamo">
+                    <h3>{{ prestamo.aprendiz }}</h3>
+                    <p>Implemento: {{ prestamo.implemento }}</p>
+                    <p>Cantidad: {{ prestamo.cantidad }}</p>
+                    <p>Estado: {{ prestamo.estado }}</p>
+
+                    @if (prestamo.estado === 'Prestado') {
+                        <p class="pendiente">Pendiente de devolución</p>
+                        <button class="boton-devolucion" (click)="registrarDevolucion(prestamo)">Registrar devolución</button>
+                    }
+                    @if (prestamo.estado === 'Devuelto') {
+                        <p class="devuelto">Devuelto</p>
+                    }
+                </div>
+            }
+        } @else {
+            <p class="vacio">No hay prestamos registrados.</p>
+        }
+    </section>
+
+    <section class="seccion resumen">
+        <h2>Resumen de préstamos</h2>
+        <p>Total de prestamos: {{ totalPrestamos }}</p>
+        <p>Prestamos pendientes: {{ prestamosPendientes }}</p>
+        <p>Prestamos devueltos: {{ prestamosDevueltos }}</p>
+    </section>
+</div>
